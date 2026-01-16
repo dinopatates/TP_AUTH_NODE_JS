@@ -39,13 +39,8 @@ function authorize(requiredScopes) {
   };
 }
 
-/*rotues de payments*/
-
-/**
- * CREATE PAYMENT
- * POST /payments
- * Scope qu'il faut : payments:rw
- */
+ /*$faut payments:rw comme scope */
+ 
 app.post("/payments", authorize(["payments:rw"]), (req, res) => {
   const { amount, description } = req.body || {};
 
@@ -66,7 +61,7 @@ app.post("/payments", authorize(["payments:rw"]), (req, res) => {
 /**
  * read avec id
  * GET /payments/:paymentid
- * Scope qu'il faut : payments:r/payments:rw
+ * il faut  payments:r/payments:rw
  */
 app.get(
   "/payments/:paymentid",
@@ -86,7 +81,7 @@ app.get(
 /**
  * DELETE PAYMENT
  * DELETE /payments/:paymentid
- * Scope requis : payments:rw
+* rw aussi
  */
 app.delete(
   "/payments/:paymentid",
@@ -107,3 +102,4 @@ app.delete(
 app.listen(PORT, HOST, () => {
   console.log(`Payments API listening at http://${HOST}:${PORT}`);
 });
+
